@@ -160,7 +160,7 @@
 
 # Time stepping parameters
  &PARM03
- nIter0 = 1491300,
+ nIter0 = 1491000,
  endtime= 31536000,
  deltaT = 12.,
  abEps  = 0.1,
@@ -237,10 +237,10 @@
 # Input datasets
  &PARM05
  bathyFile      ='GEBCO2025_on_LLC4320_v16b.bin',
- hydrogThetaFile='../run_4320_327l_classic_dy202hr06_dy207hr03_DT12/Theta.0001491300.data',
- hydrogSaltFile ='../run_4320_327l_classic_dy202hr06_dy207hr03_DT12/Salt.0001491300.data',
- uVelInitFile   ='../run_4320_327l_classic_dy202hr06_dy207hr03_DT12/U.0001491300.data',
- vVelInitFile   ='../run_4320_327l_classic_dy202hr06_dy207hr03_DT12/V.0001491300.data',
- pSurfInitFile  ='../run_4320_327l_classic_dy202hr06_dy207hr03_DT12/Eta.0001491300.data',
+ hydrogThetaFile='../run_4320_327l_classic_dy202hr06_dy207hr02_DT12/Theta.0001491000.data',
+ hydrogSaltFile ='../run_4320_327l_classic_dy202hr06_dy207hr02_DT12/Salt.0001491000.data',
+ uVelInitFile   ='../run_4320_327l_classic_dy202hr06_dy207hr02_DT12/U.0001491000.data',
+ vVelInitFile   ='../run_4320_327l_classic_dy202hr06_dy207hr02_DT12/V.0001491000.data',
+ pSurfInitFile  ='../run_4320_327l_classic_dy202hr06_dy207hr02_DT12/Eta.0001491000.data',
  checkIniSalt=.FALSE.,
 /
