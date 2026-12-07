@@ -1,0 +1,19 @@
+# llc90 laptop test: constant atmosphere (no files)
+ &EXF_NML_01
+ exf_albedo        = 0.1,
+ useExfCheckRange  = .FALSE.,
+ useRelativeWind   = .TRUE.,
+ &
+ &EXF_NML_02
+ &
+ &EXF_NML_03
+ atempconst    = 278.15,
+ aqhconst      = 0.004,
+ uwindconst    = 0.,
+ vwindconst    = 0.,
+ swdownconst   = 100.,
+ lwdownconst   = 300.,
+ precipconst   = 0.,
+ &
+ &EXF_NML_04
+ &

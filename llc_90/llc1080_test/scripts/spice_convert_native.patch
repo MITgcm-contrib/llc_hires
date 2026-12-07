@@ -1,0 +1,80 @@
+--- a/getfat.f
++++ b/getfat.f
+@@ -831,6 +831,7 @@
+          CALL GETLUN ( NUMBER )
+  
+          OPEN ( UNIT               = NUMBER,
++     .       CONVERT = 'NATIVE',
+      .          FILE               = FILE,
+      .          ACCESS             = 'DIRECT',
+      .          RECL               = RECL,
+--- a/zzascii.f
++++ b/zzascii.f
+@@ -371,6 +371,7 @@
+ C     Open the file for DIRECT access.
+ C
+       OPEN ( UNIT               = NUMBER  ,
++     .       CONVERT = 'NATIVE',
+      .       FILE               = FILE( :RTRIM(FILE) ),
+      .       ACCESS             = 'DIRECT',
+      .       STATUS             = 'OLD'   ,
+--- a/zzddhf2h.f
++++ b/zzddhf2h.f
+@@ -438,6 +438,7 @@
+ C     set UTHAN or UTCST from the defaults that ZZDDHGTU sets up.
+ C
+       OPEN ( UNIT   = UTLUN(UINDEX),
++     .       CONVERT = 'NATIVE',
+      .       FILE   = FNAME( 1:RCHAR ),
+      .       ACCESS = 'DIRECT',
+      .       RECL   = RECL,
+--- a/zzddhman.f
++++ b/zzddhman.f
+@@ -1103,6 +1103,7 @@
+       IF ( ACCMET .EQ. SCRTCH ) THEN
+  
+          OPEN ( UNIT   = UTLUN(UINDEX),
++     .       CONVERT = 'NATIVE',
+      .          ACCESS = 'DIRECT',
+      .          RECL   = RECL,
+      .          STATUS = 'SCRATCH',
+@@ -1113,6 +1114,7 @@
+       ELSE IF ( ACCMET .EQ. NEW ) THEN
+  
+          OPEN ( UNIT   = UTLUN(UINDEX),
++     .       CONVERT = 'NATIVE',
+      .          FILE   = LOCFNM(1:LCHAR),
+      .          ACCESS = 'DIRECT',
+      .          RECL   = RECL,
+@@ -1124,6 +1126,7 @@
+       ELSE IF ( ACCMET .EQ. READ ) THEN
+  
+          OPEN ( UNIT   = UTLUN(UINDEX),
++     .       CONVERT = 'NATIVE',
+      .          FILE   = LOCFNM(1:LCHAR),
+      .          ACCESS = 'DIRECT',
+      .          RECL   = RECL,
+@@ -1133,6 +1136,7 @@
+       ELSE IF ( ACCMET .EQ. WRITE ) THEN
+  
+          OPEN ( UNIT   = UTLUN(UINDEX),
++     .       CONVERT = 'NATIVE',
+      .          FILE   = LOCFNM(1:LCHAR),
+      .          ACCESS = 'DIRECT',
+      .          RECL   = RECL,
+@@ -2072,6 +2076,7 @@
+      .        ( FTAMH(FINDEX) .EQ. WRITE )      ) THEN
+  
+             OPEN ( UNIT   = UTLUN(UINDEX),
++     .       CONVERT = 'NATIVE',
+      .             FILE   = FTNAM(FINDEX)(1:FTRTM(FINDEX)),
+      .             ACCESS = 'DIRECT',
+      .             RECL   = RECL,
+@@ -2081,6 +2086,7 @@
+          ELSE IF ( FTAMH(FINDEX) .EQ. READ ) THEN
+  
+             OPEN ( UNIT   = UTLUN(UINDEX),
++     .       CONVERT = 'NATIVE',
+      .             FILE   = FTNAM(FINDEX)(1:FTRTM(FINDEX)),
+      .             ACCESS = 'DIRECT',
+      .             RECL   = RECL,
