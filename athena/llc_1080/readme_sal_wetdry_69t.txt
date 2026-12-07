@@ -4,7 +4,7 @@
 
 # 1
 # download MITgcm checkpoint69t and MITgcm-contrib/llc_hires
-WORKDIR=/nobackup/$USER/llc_1080
+WORKDIR=/nobackup/$USER/llc_1080_wetdry
 mkdir $WORKDIR
 cd $WORKDIR
 git clone https://github.com/MITgcm/MITgcm
@@ -47,7 +47,7 @@ ln -sf /nobackup/dmenemen/forcing/SPICE/kernels .
 cp $MOD/input/* .
 cp $MOD/input_sal/* .
 cp $MOD/input_wetdry_69t/* .
-# pkg/wetdry (ecco_darwin 4939bf3e or later) accepts implicDiv2DFlow=0.6; older versions need 1
+# needs ecco_darwin f0293a0d or later (implicDiv2DFlow=0.6, wdShearDepth)
 cp data.exch2_90x54x2229 data.exch2
 
 qsub job_llc1080_sal
@@ -64,7 +64,7 @@ module load jahn/shtns/3.7.5_intel-2023.2.1
 
 # 1
 # download MITgcm checkpoint69t and MITgcm-contrib/llc_hires
-WORKDIR=/nobackup/$USER/llc_1080
+WORKDIR=/nobackup/$USER/llc_1080_wetdry
 mkdir $WORKDIR
 cd $WORKDIR
 git clone https://github.com/MITgcm/MITgcm
@@ -104,7 +104,7 @@ ln -sf /nobackup/dmenemen/forcing/SPICE/kernels .
 cp $MOD/input/* .
 cp $MOD/input_sal/* .
 cp $MOD/input_wetdry_69t/* .
-# pkg/wetdry (ecco_darwin 4939bf3e or later) accepts implicDiv2DFlow=0.6; older versions need 1
+# needs ecco_darwin f0293a0d or later (implicDiv2DFlow=0.6, wdShearDepth)
 cp data.exch2_90x54x2229 data.exch2
 
 qsub job_llc1080_sal_athena
@@ -122,7 +122,7 @@ module load jahn/shtns/3.7.5_intel-2023.2.1
 
 # 1
 # download MITgcm checkpoint69t and MITgcm-contrib/llc_hires
-WORKDIR=/nobackup/$USER/llc_1080
+WORKDIR=/nobackup/$USER/llc_1080_wetdry
 mkdir $WORKDIR
 cd $WORKDIR
 git clone https://github.com/MITgcm/MITgcm
@@ -162,7 +162,7 @@ ln -sf /nobackup/dmenemen/forcing/SPICE/kernels .
 cp $MOD/input/* .
 cp $MOD/input_sal/* .
 cp $MOD/input_wetdry_69t/* .
-# pkg/wetdry (ecco_darwin 4939bf3e or later) accepts implicDiv2DFlow=0.6; older versions need 1
+# needs ecco_darwin f0293a0d or later (implicDiv2DFlow=0.6, wdShearDepth)
 cp data.exch2_90x54x2229 data.exch2
 cp data_asyncio data
 

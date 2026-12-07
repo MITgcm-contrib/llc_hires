@@ -4,7 +4,7 @@
 
 # 1
 # download MITgcm checkpoint69t and MITgcm-contrib/llc_hires
-WORKDIR=/nobackup/$USER/llc_1080
+WORKDIR=/nobackup/$USER/llc_1080_69t
 mkdir $WORKDIR
 cd $WORKDIR
 git clone https://github.com/MITgcm/MITgcm
@@ -60,7 +60,7 @@ module load jahn/shtns/3.7.5_intel-2023.2.1
 
 # 1
 # download MITgcm checkpoint69t and MITgcm-contrib/llc_hires
-WORKDIR=/nobackup/$USER/llc_1080
+WORKDIR=/nobackup/$USER/llc_1080_69t
 mkdir $WORKDIR
 cd $WORKDIR
 git clone https://github.com/MITgcm/MITgcm
@@ -114,7 +114,7 @@ module load jahn/shtns/3.7.5_intel-2023.2.1
 
 # 1
 # download MITgcm checkpoint69t and MITgcm-contrib/llc_hires
-WORKDIR=/nobackup/$USER/llc_1080
+WORKDIR=/nobackup/$USER/llc_1080_69t
 mkdir $WORKDIR
 cd $WORKDIR
 git clone https://github.com/MITgcm/MITgcm
