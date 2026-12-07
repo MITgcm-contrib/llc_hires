@@ -44,6 +44,13 @@ ln -sf /nobackup/ojahn/forcing/sal/llc1080/*.bin .
 ln -sf /nobackup/dmenemen/forcing/SPICE/kernels .
 cp $MOD/input/* .
 cp $MOD/input_sal/* .
+# SAL reference bottom pressure: with sal_refFile=' ' pkg/sal takes it from
+# the first time step (sal_apply.F, iniRef), as in runs A', B and C
+sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
+# RESTARTS: the first job writes this reference as PHLSALini.0000000000.data;
+# before every later job set it, or pkg/sal takes a new reference from the
+# restart state:
+#   sed -i "s/^ *sal_refFile *=.*/ sal_refFile= 'PHLSALini.0000000000.data',/" data.sal
 cp data.exch2_90x54x2229 data.exch2
 
 qsub job_llc1080_sal
@@ -97,6 +104,13 @@ ln -sf /nobackup/ojahn/forcing/sal/llc1080/*.bin .
 ln -sf /nobackup/dmenemen/forcing/SPICE/kernels .
 cp $MOD/input/* .
 cp $MOD/input_sal/* .
+# SAL reference bottom pressure: with sal_refFile=' ' pkg/sal takes it from
+# the first time step (sal_apply.F, iniRef), as in runs A', B and C
+sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
+# RESTARTS: the first job writes this reference as PHLSALini.0000000000.data;
+# before every later job set it, or pkg/sal takes a new reference from the
+# restart state:
+#   sed -i "s/^ *sal_refFile *=.*/ sal_refFile= 'PHLSALini.0000000000.data',/" data.sal
 cp data.exch2_90x54x2229 data.exch2
 
 qsub job_llc1080_sal_athena
@@ -151,6 +165,13 @@ ln -sf /nobackup/ojahn/forcing/sal/llc1080/*.bin .
 ln -sf /nobackup/dmenemen/forcing/SPICE/kernels .
 cp $MOD/input/* .
 cp $MOD/input_sal/* .
+# SAL reference bottom pressure: with sal_refFile=' ' pkg/sal takes it from
+# the first time step (sal_apply.F, iniRef), as in runs A', B and C
+sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
+# RESTARTS: the first job writes this reference as PHLSALini.0000000000.data;
+# before every later job set it, or pkg/sal takes a new reference from the
+# restart state:
+#   sed -i "s/^ *sal_refFile *=.*/ sal_refFile= 'PHLSALini.0000000000.data',/" data.sal
 cp data.exch2_90x54x2229 data.exch2
 cp data_asyncio data
 

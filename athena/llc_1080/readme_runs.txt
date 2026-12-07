@@ -14,11 +14,16 @@
 #   A' - A : MITgcm checkpoint69f -> 69t (code_69t, code_sal_69t,
 #            code-async_69t are A's changes merged onto 69t). 69t has no
 #            pkg/timeave, so kpp_tavefreq was removed from input/data.kpp.
+#            SAL reference: A uses sal_refFile='Dan_PhiBot_ref.bin'; A', B, C
+#            use sal_refFile=' ' (reference = initial bottom pressure, then
+#            PHLSALini.0000000000.data for restarts). The 69f -> 69t change
+#            alone is round-off (llc90 test), so A' - A shows the effect of
+#            the SAL reference.
 #   B - A' : pkg/wetdry (ecco_darwin, f0293a0d or later; code_wetdry_69t,
 #            input_wetdry_69t: wdMinDepth=0.05, wdCritDepth=0.10,
 #            wdShearDepth=2.0). implicDiv2DFlow stays 0.6.
 #   C - B  : new bathymetry and draft, 885 blank tiles (nPx=2235),
-#            sal_refFile=' '. See the top of its readme.
+#            see the top of its readme.
 # All four use implicSurfPress = implicDiv2DFlow = 0.6, ERA5 + JRA55-do
 # forcing, ECCO v4r5 1 Jan 2023 initial conditions.
 #

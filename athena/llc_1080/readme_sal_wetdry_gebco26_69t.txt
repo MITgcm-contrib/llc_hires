@@ -7,7 +7,7 @@
 #   - 885 blank tiles of 90x54: SIZE.h_90x54x2235, data.exch2_90x54x2235,
 #     mpiexec -np 2235 (input_gebco26/job*); made with
 #     input_gebco26/make_blanklist.py DEPTH DRAFT
-#   - sal_refFile=' ' (see below), then PHLSALini.0000000000.data for restarts
+#   - (as runs A' and B) sal_refFile=' ', then PHLSALini.0000000000.data for restarts
 #   - initial T, S, sea ice: same files; they have values in all 46707 cells
 #     that are wet only in the new bathymetry
 #   - JRA55-do runoff in the 1748 cells that are dry only in the new
@@ -69,8 +69,8 @@ cp $MOD/input_wetdry_69t/* .
 cp $MOD/input_gebco26/job* .
 sed -i "s/^ bathyFile *=.*/ bathyFile      ='depth_llc1080_GEBCO2026FI_BMA4.1_BMG7.bin',/" data data_asyncio
 sed -i "s/^ SHELFICEtopoFile *=.*/ SHELFICEtopoFile   = 'draft_llc1080_GEBCO2026FI_BMA4.1_BMG7.bin',/" data.shelfice
-# SAL reference bottom pressure: Dan_PhiBot_ref.bin was made with the v13b
-# land mask; with sal_refFile=' ' pkg/sal takes the reference from the first
+# SAL reference bottom pressure (same as runs A' and B): Dan_PhiBot_ref.bin
+# has the v13b land mask; with sal_refFile=' ' pkg/sal takes the reference from the first
 # time step instead (sal_apply.F, iniRef)
 sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
 # RESTARTS: the first job writes this reference as PHLSALini.0000000000.data;
@@ -140,8 +140,8 @@ cp $MOD/input_wetdry_69t/* .
 cp $MOD/input_gebco26/job* .
 sed -i "s/^ bathyFile *=.*/ bathyFile      ='depth_llc1080_GEBCO2026FI_BMA4.1_BMG7.bin',/" data data_asyncio
 sed -i "s/^ SHELFICEtopoFile *=.*/ SHELFICEtopoFile   = 'draft_llc1080_GEBCO2026FI_BMA4.1_BMG7.bin',/" data.shelfice
-# SAL reference bottom pressure: Dan_PhiBot_ref.bin was made with the v13b
-# land mask; with sal_refFile=' ' pkg/sal takes the reference from the first
+# SAL reference bottom pressure (same as runs A' and B): Dan_PhiBot_ref.bin
+# has the v13b land mask; with sal_refFile=' ' pkg/sal takes the reference from the first
 # time step instead (sal_apply.F, iniRef)
 sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
 # RESTARTS: the first job writes this reference as PHLSALini.0000000000.data;
@@ -212,8 +212,8 @@ cp $MOD/input_wetdry_69t/* .
 cp $MOD/input_gebco26/job* .
 sed -i "s/^ bathyFile *=.*/ bathyFile      ='depth_llc1080_GEBCO2026FI_BMA4.1_BMG7.bin',/" data data_asyncio
 sed -i "s/^ SHELFICEtopoFile *=.*/ SHELFICEtopoFile   = 'draft_llc1080_GEBCO2026FI_BMA4.1_BMG7.bin',/" data.shelfice
-# SAL reference bottom pressure: Dan_PhiBot_ref.bin was made with the v13b
-# land mask; with sal_refFile=' ' pkg/sal takes the reference from the first
+# SAL reference bottom pressure (same as runs A' and B): Dan_PhiBot_ref.bin
+# has the v13b land mask; with sal_refFile=' ' pkg/sal takes the reference from the first
 # time step instead (sal_apply.F, iniRef)
 sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
 # RESTARTS: the first job writes this reference as PHLSALini.0000000000.data;
