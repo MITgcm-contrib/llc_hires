@@ -5,4 +5,6 @@
 # upwind vertical shear only where face flow depth < 2 m (centred above 4 m;
 # needs ecco_darwin f0293a0d or later and upwindShear=.FALSE., the default)
  wdShearDepth = 2.0,
+# wetdry monitor (global sums) every hour instead of every monitorFreq step
+ wdMonFreq = 3600.,
  &
