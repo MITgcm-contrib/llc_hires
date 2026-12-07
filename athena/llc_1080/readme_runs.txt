@@ -30,7 +30,9 @@
 # Each readme has three sections: NAS non-Athena, Athena, Athena + asyncio.
 # For A', B, C use the plain Athena section (not asyncio): asyncio writes
 # 3-D U, V, W, T, S with every sea-level dump. The readmes set a 2-month run
-# (endtime 5097600 s, 1 Jan - 1 Mar 2023), pickups every 15 days, monitor
+# (endtime 5097600 s, 1 Jan - 1 Mar 2023) in one 120-h job in the long queue
+# (input_sal/ and input_gebco26/job_llc1080_sal_athena; fits if llc1080 runs
+# faster than 1.27 s per step), pickups at 30 days and at the end, monitor
 # hourly, dumpfreq 0, and input/data.diagnostics writes hourly snapshots on
 # the hour (global files with .meta): ETAN_hourly, sIceLoad_hourly,
 # SAL_hourly; B and C also WDdryC_daily (daily dry fraction of each column,
