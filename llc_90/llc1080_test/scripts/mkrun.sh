@@ -18,5 +18,4 @@ if [ "$5" = 1 ]; then
 else
   rm data.wetdry
 fi
-[ "$2" = A ] || sed -i.bak '/kpp_tavefreq/d' data.kpp    # removed in 69t (pkg/timeave gone)
 rm -f *.bak
