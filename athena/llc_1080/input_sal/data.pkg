@@ -8,4 +8,5 @@
  useSAL         = .TRUE.,
  useShelfIce    = .TRUE.,
  useSALT_PLUME  = .TRUE.,
+ useDiagnostics = .TRUE.,
  /

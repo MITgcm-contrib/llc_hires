@@ -28,6 +28,13 @@
 # forcing, ECCO v4r5 1 Jan 2023 initial conditions.
 #
 # Each readme has three sections: NAS non-Athena, Athena, Athena + asyncio.
+# For A', B, C use the plain Athena section (not asyncio): asyncio writes
+# 3-D U, V, W, T, S with every sea-level dump. The readmes set a 2-month run
+# (endtime 5097600 s, 1 Jan - 1 Mar 2023), pickups every 15 days, monitor
+# hourly, dumpfreq 0, and input/data.diagnostics writes hourly snapshots on
+# the hour (global files with .meta): ETAN_hourly, sIceLoad_hourly,
+# SAL_hourly; B and C also WDdryC_daily (daily dry fraction of each column,
+# input_wetdry_69t/data.diagnostics). Checked on the llc90 test (1 day).
 # Tiles 90x54: A, A', B use SIZE.h_90x54x2229 + data.exch2_90x54x2229 and
 # mpiexec -np 2229 (input_sal/job*); C uses SIZE.h_90x54x2235 +
 # data.exch2_90x54x2235 and -np 2235 (input_gebco26/job*). The asyncio job

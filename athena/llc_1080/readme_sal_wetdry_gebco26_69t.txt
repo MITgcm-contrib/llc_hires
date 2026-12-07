@@ -79,6 +79,12 @@ sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
 # needs ecco_darwin f0293a0d or later (implicDiv2DFlow=0.6, wdShearDepth)
 cp data.exch2_90x54x2235 data.exch2
 
+# 2-month run (1 Jan - 1 Mar 2023), pickups every 15 days, monitor hourly,
+# no write_state dumps (3-D); hourly ETAN, sIceLoad, SAL from data.diagnostics
+sed -i -e "s/^ endtime=.*/ endtime= 5097600.,/" \
+       -e "s/^ dumpfreq =.*/ dumpfreq = 0.,\n pChkptFreq = 1296000.,/" \
+       -e "s/^ monitorFreq =.*/ monitorFreq = 3600.,/" data
+
 qsub job_llc1080_sal
 
 # ========
@@ -149,6 +155,12 @@ sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
 #   sed -i "s/^ *sal_refFile *=.*/ sal_refFile= 'PHLSALini.0000000000.data',/" data.sal
 # needs ecco_darwin f0293a0d or later (implicDiv2DFlow=0.6, wdShearDepth)
 cp data.exch2_90x54x2235 data.exch2
+
+# 2-month run (1 Jan - 1 Mar 2023), pickups every 15 days, monitor hourly,
+# no write_state dumps (3-D); hourly ETAN, sIceLoad, SAL from data.diagnostics
+sed -i -e "s/^ endtime=.*/ endtime= 5097600.,/" \
+       -e "s/^ dumpfreq =.*/ dumpfreq = 0.,\n pChkptFreq = 1296000.,/" \
+       -e "s/^ monitorFreq =.*/ monitorFreq = 3600.,/" data
 
 qsub job_llc1080_sal_athena
 
@@ -226,5 +238,11 @@ cp data_asyncio data
 # Do not use eedata_asyncio for this run: its asyncio_maskDir
 # (bitmask.1080x173) was made for the v13b land mask; compressed output
 # needs a bitmask for this bathymetry (ask Bron Nelson).
+
+# 2-month run (1 Jan - 1 Mar 2023), pickups every 15 days, monitor hourly,
+# no write_state dumps (3-D); hourly ETAN, sIceLoad, SAL from data.diagnostics
+sed -i -e "s/^ endtime=.*/ endtime= 5097600.,/" \
+       -e "s/^ dumpfreq =.*/ dumpfreq = 0.,\n pChkptFreq = 1296000.,/" \
+       -e "s/^ monitorFreq =.*/ monitorFreq = 3600.,/" data
 
 qsub job_llc1080_sal_async_athena

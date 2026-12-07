@@ -9,4 +9,5 @@
  useShelfIce    = .TRUE.,
  useWETDRY      = .TRUE.,
  useSALT_PLUME  = .TRUE.,
+ useDiagnostics = .TRUE.,
  /
