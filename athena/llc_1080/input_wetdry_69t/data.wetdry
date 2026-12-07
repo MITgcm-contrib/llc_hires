@@ -1,0 +1,5 @@
+# pkg/wetdry parameters (ecco_darwin/pkg/wetdry, checkpoint69t); defaults except where noted
+ &WETDRY_PARM01
+ wdMinDepth  = 0.05,
+ wdCritDepth = 0.10,
+ &

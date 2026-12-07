@@ -1,0 +1,12 @@
+# Packages
+ &PACKAGES
+ useCAL         = .TRUE.,
+ useEXF         = .TRUE.,
+ useSEAICE      = .TRUE.,
+ useKPP         = .TRUE.,
+ useTIDES       = .TRUE.,
+ useSAL         = .TRUE.,
+ useShelfIce    = .TRUE.,
+ useWETDRY      = .TRUE.,
+ useSALT_PLUME  = .TRUE.,
+ /
