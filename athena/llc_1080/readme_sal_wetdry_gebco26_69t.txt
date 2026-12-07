@@ -7,7 +7,6 @@
 #   - 885 blank tiles of 90x54: SIZE.h_90x54x2235, data.exch2_90x54x2235,
 #     mpiexec -np 2235 (input_gebco26/job*); made with
 #     input_gebco26/make_blanklist.py DEPTH DRAFT
-#   - (as runs A' and B) sal_refFile=' ', then PHLSALini.0000000000.data for restarts
 #   - initial T, S, sea ice: same files; they have values in all 46707 cells
 #     that are wet only in the new bathymetry
 #   - JRA55-do runoff in the 1748 cells that are dry only in the new
