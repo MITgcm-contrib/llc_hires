@@ -5,7 +5,7 @@
 import re, os, sys
 T = os.environ.get('LLC90_WORK', os.path.expanduser('~/llc90_test'))
 REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results')
-RUNS = ['A', 'Ap6', 'Ap', 'B', 'C', 'B6', 'C6']
+RUNS = ['A', 'Ap6', 'Ap', 'B', 'C', 'B6', 'C6', 'B6s', 'C6s']
 KEYS = ['dynstat_eta_max', 'dynstat_eta_min', 'dynstat_eta_sd', 'dynstat_uvel_max', 'dynstat_vvel_max',
         'dynstat_theta_mean', 'dynstat_salt_mean', 'seaice_area_mean', 'seaice_heff_mean']
 def mon(run, ref=False):
@@ -36,7 +36,8 @@ for r in RUNS:
         last = max(M[r]); print(f'{r:4s} last step {last} ({last*300/86400:.2f} d)')
 print()
 pairs = [('Ap6', 'A', 'code 69f->69t'), ('Ap', 'Ap6', 'implicDiv2DFlow 0.6->1'), ('B', 'Ap', 'wetdry on (v13-style bathy)'),
-         ('C', 'B', 'new bathy, no digging'), ('B6', 'Ap6', 'wetdry on, 0.6 (new pkg)'), ('C6', 'B6', 'new bathy, 0.6'), ('C6', 'C', 'C: 1.0->0.6')]
+         ('C', 'B', 'new bathy, no digging'), ('B6', 'Ap6', 'wetdry on, 0.6 (new pkg)'), ('C6', 'B6', 'new bathy, 0.6'), ('C6', 'C', 'C: 1.0->0.6'),
+         ('B6s', 'B6', 'wdShearDepth 0->2 m'), ('C6s', 'C6', 'wdShearDepth 0->2 m')]
 for k in KEYS:
     print(k)
     for a, b, lab in pairs:
@@ -47,7 +48,7 @@ for k in KEYS:
         if va is None or vb is None: continue
         dmax = max(abs(M[a][i].get(k, 0) - M[b][i].get(k, 0)) for i in s)
         print(f'   {a:>3s} - {b:<3s} ({lab:28s}) at step {n}: {va:.6e} vs {vb:.6e}  max|diff| over time {dmax:.3e}')
-for r in ('B', 'C', 'B6', 'C6'):
+for r in ('B', 'C', 'B6', 'C6', 'B6s', 'C6s'):
     f = f'{T}/run_{r}/STDOUT.0000'
     if os.path.exists(f):
         w = [l.strip() for l in open(f) if 'WETDRY_MON' in l or '%MON wd' in l]

@@ -21,6 +21,8 @@
 #   C    B     new        1.0             yes
 #   B6   B     dug        0.6             yes
 #   C6   B     new        0.6             yes
+#   B6s  B     dug        0.6             yes   + wdShearDepth=2 (upwind vertical
+#   C6s  B     new        0.6             yes     shear only where flow depth < 4 m)
 # bathymetry "new": GEBCO 2026 + Wallcraft fixes + BedMachine (trillium/GEBCO/
 #   GEBCO26onLLC, llc1080), RAC-weighted 12x12 mean, no minimum depth.
 # bathymetry "dug": "new" deepened as v13b (water column >= 15 m in the open
@@ -61,7 +63,7 @@ $T/scripts/runall.sh | tee $LLC90_WORK/runall.log
 python3 $T/scripts/compare.py          # differences between runs
 python3 $T/scripts/compare.py --ref    # each run against results/*.mon
 #    results/*.mon: monitor lines of the reference runs (macOS arm64, gfortran
-#    16.2, MPICH 4.2.3, 13 ranks, ecco_darwin 4939bf3e). Other compilers or rank
+#    16.2, MPICH 4.2.3, 13 ranks, ecco_darwin f0293a0d). Other compilers or rank
 #    counts give round-off differences that grow in time.
 
 # Making the inputs again (not needed to run; reads the llc1080 files from
@@ -78,3 +80,6 @@ python3 $T/scripts/connect.py         # 25 m connectivity on depth_llc90_dug.bin
 #   C6 - B6   new bathymetry             eta max -0.84 m, |v| +0.48 m/s
 #   C6        21 dry columns at day 5, minimum water column 0.094 m,
 #             volume budget error <= 3e-15 of the volume
+#   B6s - B6  wdShearDepth 0 -> 2 m      0 (no face shallower than 4 m)
+#   C6s - C6  wdShearDepth 0 -> 2 m      eta 4e-5 m, |u| 4e-5 m/s; still 21 dry
+#             columns; no centred-shear warning from WETDRY_CHECK

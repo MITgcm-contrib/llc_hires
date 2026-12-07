@@ -2,4 +2,7 @@
  &WETDRY_PARM01
  wdMinDepth  = 0.05,
  wdCritDepth = 0.10,
+# upwind vertical shear only where face flow depth < 2 m (centred above 4 m;
+# needs ecco_darwin f0293a0d or later and upwindShear=.FALSE., the default)
+ wdShearDepth = 2.0,
  &

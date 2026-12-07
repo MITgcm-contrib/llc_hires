@@ -1,5 +1,6 @@
 #!/bin/bash
-# mkrun.sh NAME BUILD BATHY(dug|new) IMPLICDIV WETDRY(0|1) : make run folder $W/run_NAME
+# mkrun.sh NAME BUILD BATHY(dug|new) IMPLICDIV WETDRY(0|1) [WDSHEARDEPTH]
+#   make run folder $W/run_NAME ; WDSHEARDEPTH (m) sets wdShearDepth in data.wetdry
 set -e; . "$(dirname "$0")/env.sh"
 d=$W/run_$1; rm -rf $d; mkdir -p $d; cd $d
 cp $TEST/input/* .
@@ -12,6 +13,8 @@ sed -i.bak "s/^ implicDiv2DFlow = .*/ implicDiv2DFlow = $4,/" data
 if [ "$5" = 1 ]; then
   sed -i.bak 's/^ useShelfIce *= *\.TRUE\.,/&\
  useWETDRY      = .TRUE.,/' data.pkg
+  [ -n "$6" ] && sed -i.bak "s/^ wdCritDepth.*/&\\
+ wdShearDepth = $6,/" data.wetdry
 else
   rm data.wetdry
 fi
