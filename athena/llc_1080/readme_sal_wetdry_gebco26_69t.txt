@@ -7,8 +7,14 @@
 #   - 885 blank tiles of 90x54: SIZE.h_90x54x2235, data.exch2_90x54x2235,
 #     mpiexec -np 2235 (input_gebco26/job*); made with
 #     input_gebco26/make_blanklist.py DEPTH DRAFT
-#   - initial T, S, sea ice: same files; they have values in all 46707 cells
-#     that are wet only in the new bathymetry
+#   - initial conditions: start C from the 1jan23 files named in input/data
+#     and input/data.seaice (T, S, sea ice; U, V, Eta at rest), NOT from the
+#     Theta/Salt/U/V/Eta/SI*.0000000200.data files that runs A, A' and B
+#     use: those are masked to the v13b bathymetry and have T = S = 0 in
+#     cells wet only in the new bathymetry (run C stopped at step 3).
+#     The 1jan23 T and S have values in all 1,160,035,855 wet cells of the
+#     new bathymetry (checked on all 173 levels). C is a stability and
+#     timing test, so it need not start from the same state as A, A', B.
 #   - JRA55-do runoff in the 1748 cells that are dry only in the new
 #     bathymetry is not applied (MITgcm masks it)
 # Before step 3: copy the two llc1080 files from Box to $BATHY on /nobackup.
