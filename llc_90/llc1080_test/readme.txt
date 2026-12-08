@@ -63,7 +63,7 @@ $T/scripts/runall.sh | tee $LLC90_WORK/runall.log
 python3 $T/scripts/compare.py          # differences between runs
 python3 $T/scripts/compare.py --ref    # each run against results/*.mon
 #    results/*.mon: monitor lines of the reference runs (macOS arm64, gfortran
-#    16.2, MPICH 4.2.3, 13 ranks, ecco_darwin f0293a0d). Other compilers or rank
+#    16.2, MPICH 4.2.3, 13 ranks, ecco_darwin f0293a0d, llc_hires c21cf07). Other compilers or rank
 #    counts give round-off differences that grow in time.
 
 # Making the inputs again (not needed to run; reads the llc1080 files from
