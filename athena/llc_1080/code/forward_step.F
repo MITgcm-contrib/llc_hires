@@ -1203,9 +1203,13 @@ C     Reset the ptracers (but after the io is done)
 #endif /* ALLOW_PTRACERS */
 
 C--   Save state for restarts
-CDM      CALL TIMER_START('DO_WRITE_PICKUP     [FORWARD_STEP]',myThid)
-CDM      CALL DO_WRITE_PICKUP( modelEnd, myTime, myIter, myThid )
-CDM      CALL TIMER_STOP ('DO_WRITE_PICKUP     [FORWARD_STEP]',myThid)
+C     Not with asyncio (-DALLOW_ASYNCIO in the asyncio optfiles): those runs
+C     restart approximately from the U, V, T, S, Eta dumps instead.
+#ifndef ALLOW_ASYNCIO
+      CALL TIMER_START('DO_WRITE_PICKUP     [FORWARD_STEP]',myThid)
+      CALL DO_WRITE_PICKUP( modelEnd, myTime, myIter, myThid )
+      CALL TIMER_STOP ('DO_WRITE_PICKUP     [FORWARD_STEP]',myThid)
+#endif /* ndef ALLOW_ASYNCIO */
 
 #ifdef HAVE_SIGREG
       IF ( useSIGREG ) THEN

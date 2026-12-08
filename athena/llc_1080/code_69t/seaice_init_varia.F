@@ -248,13 +248,16 @@ C--   Now lets look at all these beasts
       ENDIF
 
 C--   Set model variables to initial/restart conditions
-CDM Begin: start from files rather than pickup
-CDM      IF ( .NOT. ( startTime .EQ. baseTime .AND.  nIter0 .EQ. 0
-CDM     &     .AND. pickupSuff .EQ. ' ') ) THEN
-CDM
-CDM         CALL SEAICE_READ_PICKUP ( myThid )
+C     With asyncio (-DALLOW_ASYNCIO) always start from files rather than
+C     pickup (approximate restarts from the dumps).
+#ifndef ALLOW_ASYNCIO
+      IF ( .NOT. ( startTime .EQ. baseTime .AND.  nIter0 .EQ. 0
+     &     .AND. pickupSuff .EQ. ' ') ) THEN
 
-CDM      ELSE
+         CALL SEAICE_READ_PICKUP ( myThid )
+
+      ELSE
+#endif
 
        DO bj=myByLo(myThid),myByHi(myThid)
         DO bi=myBxLo(myThid),myBxHi(myThid)
@@ -406,8 +409,9 @@ C--   Read initial sea ice age from file if available.
        ENDDO
 #endif /* ALLOW_SITRACER */
 
-CDM      ENDIF
-CDM End: start from files rather than pickup
+#ifndef ALLOW_ASYNCIO
+      ENDIF
+#endif
 
 #ifdef ALLOW_OBCS
 C--   In case we use scheme with a large stencil that extends into overlap:
