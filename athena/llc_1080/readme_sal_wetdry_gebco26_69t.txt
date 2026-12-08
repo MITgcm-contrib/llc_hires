@@ -15,6 +15,10 @@
 #     The 1jan23 T and S have values in all 1,160,035,855 wet cells of the
 #     new bathymetry (checked on all 173 levels). C is a stability and
 #     timing test, so it need not start from the same state as A, A', B.
+#   - SEAICE_CAP_ICELOAD off (#undef in a local SEAICE_OPTIONS.h in the
+#     build folder): the full ice + snow load is passed to the ocean. With
+#     the 1jan23 sea ice the 5 m cap would act in 5203 cells (median excess
+#     0.5 m, max 2.1 m); llc90 test without the cap stable for 5 days.
 #   - JRA55-do runoff in the 1748 cells that are dry only in the new
 #     bathymetry is not applied (MITgcm masks it)
 # Before step 3: copy the two llc1080 files from Box to $BATHY on /nobackup.
@@ -50,6 +54,9 @@ module load comp-intel mpi-hpe hdf4 hdf5/1.8.18_mpt netcdf/4.4.1.1_mpt
 cd $WORKDIR/MITgcm/build
 MOD='../../llc_hires/athena/llc_1080'
 cp $MOD/code_69t/SIZE.h_90x54x2235 SIZE.h
+# no sea-ice load cap for run C (local copy overrides code_69t)
+sed "s/^#define SEAICE_CAP_ICELOAD/#undef SEAICE_CAP_ICELOAD/" \
+ $MOD/code_69t/SEAICE_OPTIONS.h > SEAICE_OPTIONS.h
 ../tools/genmake2 -mpi -mods "$MOD/code_wetdry_69t $MOD/code_sal_69t $MOD/code_69t" \
  -of $MOD/code_sal_69t/linux_amd64_ifort+mpi_ice_nas
 make depend
@@ -128,6 +135,9 @@ mkdir build run
 cd $WORKDIR/MITgcm/build
 MOD='../../llc_hires/athena/llc_1080'
 cp $MOD/code_69t/SIZE.h_90x54x2235 SIZE.h
+# no sea-ice load cap for run C (local copy overrides code_69t)
+sed "s/^#define SEAICE_CAP_ICELOAD/#undef SEAICE_CAP_ICELOAD/" \
+ $MOD/code_69t/SEAICE_OPTIONS.h > SEAICE_OPTIONS.h
 ../tools/genmake2 -mpi -mods "$MOD/code_wetdry_69t $MOD/code_sal_69t $MOD/code_69t" \
  -of $MOD/code_sal_69t/linux_amd64_ifort+mpi_cray_nas_shtns
 make depend
@@ -207,6 +217,9 @@ mkdir build run
 cd $WORKDIR/MITgcm/build
 MOD='../../llc_hires/athena/llc_1080'
 cp $MOD/code-async_69t/SIZE.h_90x54x2235 SIZE.h
+# no sea-ice load cap for run C (local copy overrides code_69t)
+sed "s/^#define SEAICE_CAP_ICELOAD/#undef SEAICE_CAP_ICELOAD/" \
+ $MOD/code_69t/SEAICE_OPTIONS.h > SEAICE_OPTIONS.h
 ../tools/genmake2 -mpi -mods "$MOD/code_wetdry_69t $MOD/code_sal_69t $MOD/code-async_69t $MOD/code_69t" \
  -of $MOD/code_sal_69t/linux_amd64_ifort+mpi_cray_nas_shtns_asyncio
 make depend
