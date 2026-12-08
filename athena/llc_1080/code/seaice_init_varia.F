@@ -473,6 +473,11 @@ C---  Complete initialization
           DO i=1-OLx,sNx+OLx
            sIceLoad(i,j,bi,bj) = HEFF(i,j,bi,bj)*SEAICE_rhoIce
      &                         + HSNOW(i,j,bi,bj)*SEAICE_rhoSnow
+#ifdef SEAICE_CAP_ICELOAD
+C     same cap as in seaice_growth.F (heffTooHeavy = 5 m), for exact restarts
+           sIceLoad(i,j,bi,bj) = MIN( sIceLoad(i,j,bi,bj),
+     &                                5.0 _d 0*rhoConst )
+#endif
 
           ENDDO
          ENDDO
