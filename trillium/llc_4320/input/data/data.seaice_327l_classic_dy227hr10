@@ -31,10 +31,10 @@
  SEAICEwriteState      = .TRUE.,
  SEAICE_dumpfreq       = 0.0,
 #
- AreaFile              = '../run_4320_327l_classic_dy227hr10_dy231hr05_DT10/SIarea.0001997640.data',
- HsnowFile             = '../run_4320_327l_classic_dy227hr10_dy231hr05_DT10/SIhsnow.0001997640.data',
- HeffFile              = '../run_4320_327l_classic_dy227hr10_dy231hr05_DT10/SIheff.0001997640.data',
- HsaltFile             = '../run_4320_327l_classic_dy227hr10_dy231hr05_DT10/SIhsalt.0001997640.data',
- UiceFile              = '../run_4320_327l_classic_dy227hr10_dy231hr05_DT10/SIuice.0001997640.data',
- ViceFile              = '../run_4320_327l_classic_dy227hr10_dy231hr05_DT10/SIvice.0001997640.data',
+ AreaFile              = '../run_4320_327l_classic_dy222hr03_dy227hr10_DT10/SIarea.0001964880.data',
+ HsnowFile             = '../run_4320_327l_classic_dy222hr03_dy227hr10_DT10/SIhsnow.0001964880.data',
+ HeffFile              = '../run_4320_327l_classic_dy222hr03_dy227hr10_DT10/SIheff.0001964880.data',
+ HsaltFile             = '../run_4320_327l_classic_dy222hr03_dy227hr10_DT10/SIhsalt.0001964880.data',
+ UiceFile              = '../run_4320_327l_classic_dy222hr03_dy227hr10_DT10/SIuice.0001964880.data',
+ ViceFile              = '../run_4320_327l_classic_dy222hr03_dy227hr10_DT10/SIvice.0001964880.data',
  &
