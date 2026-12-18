@@ -54,7 +54,8 @@ sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
 # before every later job set it, or pkg/sal takes a new reference from the
 # restart state:
 #   sed -i "s/^ *sal_refFile *=.*/ sal_refFile= 'PHLSALini.0000000000.data',/" data.sal
-# needs ecco_darwin f0293a0d or later (implicDiv2DFlow=0.6, wdShearDepth)
+# needs ecco_darwin 2ac59f93 or later (implicDiv2DFlow=0.6, wdShearDepth,
+# sea-ice free slip at wetdry-closed faces with SEAICE_no_slip)
 cp data.exch2_90x54x2229 data.exch2
 
 # 2-month run (1 Jan - 1 Mar 2023), one 120-h job (long queue), pickups at
@@ -125,7 +126,8 @@ sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
 # before every later job set it, or pkg/sal takes a new reference from the
 # restart state:
 #   sed -i "s/^ *sal_refFile *=.*/ sal_refFile= 'PHLSALini.0000000000.data',/" data.sal
-# needs ecco_darwin f0293a0d or later (implicDiv2DFlow=0.6, wdShearDepth)
+# needs ecco_darwin 2ac59f93 or later (implicDiv2DFlow=0.6, wdShearDepth,
+# sea-ice free slip at wetdry-closed faces with SEAICE_no_slip)
 cp data.exch2_90x54x2229 data.exch2
 
 # 2-month run (1 Jan - 1 Mar 2023), one 120-h job (long queue), pickups at
@@ -197,7 +199,8 @@ sed -i "s/^ *sal_refFile *=.*/ sal_refFile= ' ',/" data.sal
 # before every later job set it, or pkg/sal takes a new reference from the
 # restart state:
 #   sed -i "s/^ *sal_refFile *=.*/ sal_refFile= 'PHLSALini.0000000000.data',/" data.sal
-# needs ecco_darwin f0293a0d or later (implicDiv2DFlow=0.6, wdShearDepth)
+# needs ecco_darwin 2ac59f93 or later (implicDiv2DFlow=0.6, wdShearDepth,
+# sea-ice free slip at wetdry-closed faces with SEAICE_no_slip)
 cp data.exch2_90x54x2229 data.exch2
 cp data_asyncio data
 

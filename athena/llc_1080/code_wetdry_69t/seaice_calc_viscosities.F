@@ -477,8 +477,9 @@ C     about the no-slip boundary conditions
        ENDDO
       ENDDO
 #ifdef ALLOW_WETDRY
-C     pkg/wetdry: free slip also at the ice faces wetdry closes (seaiceMaskU/V)
-      IF ( useWETDRY .AND. .NOT.SEAICE_no_slip )
+C     pkg/wetdry: free slip at the ice faces wetdry closes (seaiceMaskU/V);
+C     with SEAICE_no_slip, land walls stay no slip
+      IF ( useWETDRY )
      &     CALL WETDRY_SEAICE_FREESLIP( etaZ, zetaZ, myThid )
 #endif /* ALLOW_WETDRY */
 
